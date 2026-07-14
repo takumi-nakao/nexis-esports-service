@@ -1,0 +1,2110 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>NEXIS Labs | ゲームチーム専門ホームページ制作・LPデザイン</title>
+    <meta
+      name="description"
+      content="NEXIS Labsは、eスポーツチームやゲームコミュニティのブランド価値を最大化する、ゲーミング世界観に特化したプロフェッショナルWeb制作サービスを提供します。"
+    />
+    <meta
+      name="keywords"
+      content="eスポーツ ホームページ制作, ゲームチーム LP制作, クラン公式サイト, VALORANT Webデザイン, APEX ゲーミングサイト, Vercel無料ホスティング, NEXIS Labs, Web制作 脆弱性診断"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://nexis-esports-service.vercel.app/" />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://nexis-esports-service.vercel.app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nexis-esports-service.vercel.app/en"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nexis-esports-service.vercel.app/"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://nexis-esports-service.vercel.app/"
+    />
+    <meta
+      property="og:title"
+      content="NEXIS Labs | ゲームチーム専門ホームページ制作・LPデザイン"
+    />
+    <meta
+      property="og:description"
+      content="「強い」だけじゃない、「魅せる」チームへ。VALORANTやAPEXの世界観をWebに移植する、圧巻のゲーミングWebデザイン。"
+    />
+    <meta
+      property="og:image"
+      content="https://nexis-esports-service.vercel.app/assets/og-image.png"
+    />
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:url"
+      content="https://nexis-esports-service.vercel.app/"
+    />
+    <meta
+      property="twitter:title"
+      content="NEXIS Labs | ゲームチーム専門ホームページ制作・LPデザイン"
+    />
+    <meta
+      property="twitter:description"
+      content="「強い」だけじゃない、「魅せる」チームへ。VALORANTやAPEXの世界観をWebに移植する、圧巻のゲーミングWebデザイン。"
+    />
+    <meta
+      property="twitter:image"
+      content="https://nexis-esports-service.vercel.app/assets/og-image.png"
+    />
+
+    <!-- Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Funnel+Display:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Structured Data (JSON-LD) for WordPress-beating SEO rankings -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebDesignService",
+        "name": "NEXIS Labs Esports Web Production",
+        "description": "NEXIS Labs provides professional cyberpunk and high-end gaming themed website design and development services specifically for esports teams, gaming communities, and streaming organizations.",
+        "url": "https://nexis-esports-service.vercel.app",
+        "image": "https://nexis-esports-service.vercel.app/assets/og-image.png",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "NEXIS Labs",
+          "url": "https://nexislabs.example.com",
+          "logo": "https://nexis-esports-service.vercel.app/assets/logo.png"
+        },
+        "areaServed": "JP",
+        "priceRange": "¥19800 - ¥69800"
+      }
+    </script>
+
+    <!-- Third-party CDN Scripts -->
+    <!-- Three.js for WebGL constellation background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP for smooth interactive transitions -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <!-- Cloudflare Turnstile CAPTCHA (Public Test Key enabled) -->
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <!-- 3D Canvas Background Container -->
+    <canvas id="three-bg-canvas"></canvas>
+
+    <!-- Interactive Custom Cursor Ring -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-dot" class="custom-cursor-dot"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress" class="scroll-progress"></div>
+
+    <!-- 1. Header Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="header-container">
+        <a href="#hero" class="brand-logo" aria-label="NEXIS Labs Homepage">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="logo-icon"
+          >
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          <span class="brand-name"
+            >NEXIS <span class="logo-sub">LABS</span></span
+          >
+        </a>
+
+        <!-- Desktop Nav Menu -->
+        <nav class="desktop-nav" aria-label="Main Navigation">
+          <ul class="nav-list">
+            <li>
+              <a href="#why-us" class="nav-link" data-translate="nav_why_us"
+                >なぜ必要か</a
+              >
+            </li>
+            <li>
+              <a
+                href="#advantages"
+                class="nav-link"
+                data-translate="nav_advantages"
+                >メリット</a
+              >
+            </li>
+            <li>
+              <a href="#plans" class="nav-link" data-translate="nav_plans"
+                >プラン一覧</a
+              >
+            </li>
+            <li>
+              <a
+                href="#specifications"
+                class="nav-link"
+                data-translate="nav_specs"
+                >基本機能</a
+              >
+            </li>
+            <li>
+              <a href="#process" class="nav-link" data-translate="nav_process"
+                >制作の流れ</a
+              >
+            </li>
+            <li>
+              <a href="#faq" class="nav-link" data-translate="nav_faq">FAQ</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Utility Controls -->
+        <div class="header-actions">
+          <!-- Language Switcher Button -->
+          <button
+            id="lang-switch-btn"
+            class="lang-switch-btn"
+            aria-label="Switch Language"
+          >
+            <span class="lang-text active" id="lang-ja">JA</span>
+            <span class="lang-separator">/</span>
+            <span class="lang-text" id="lang-en">EN</span>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            aria-label="Toggle Theme"
+          >
+            <svg
+              class="theme-toggle-icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            >
+              <path
+                class="moon-icon"
+                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                fill="currentColor"
+              ></path>
+              <circle
+                class="sun-icon"
+                cx="12"
+                cy="12"
+                r="5"
+                fill="currentColor"
+              ></circle>
+              <line class="sun-icon" x1="12" y1="1" x2="12" y2="3"></line>
+              <line class="sun-icon" x1="12" y1="21" x2="12" y2="23"></line>
+              <line
+                class="sun-icon"
+                x1="4.22"
+                y1="4.22"
+                x2="5.64"
+                y2="5.64"
+              ></line>
+              <line
+                class="sun-icon"
+                x1="18.36"
+                y1="18.36"
+                x2="19.78"
+                y2="19.78"
+              ></line>
+              <line class="sun-icon" x1="1" y1="12" x2="3" y2="12"></line>
+              <line class="sun-icon" x1="21" y1="12" x2="23" y2="12"></line>
+              <line
+                class="sun-icon"
+                x1="4.22"
+                y1="19.78"
+                x2="5.64"
+                y2="18.36"
+              ></line>
+              <line
+                class="sun-icon"
+                x1="18.36"
+                y1="5.64"
+                x2="19.78"
+                y2="4.22"
+              ></line>
+            </svg>
+          </button>
+
+          <!-- Dynamic Slide-out Sidebar Menu Button -->
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="sidebar-nav"
+            aria-label="Toggle side navigation menu"
+          >
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </button>
+
+          <a
+            href="#contact"
+            class="btn btn-nav-cta btn-primary"
+            data-translate="nav_contact_btn"
+            >無料相談する</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Interactive High-UX Sidebar Overlay Navigation Menu -->
+    <div class="sidebar-nav-overlay" id="sidebar-nav" aria-hidden="true">
+      <div class="sidebar-container">
+        <div class="sidebar-header">
+          <span class="sidebar-brand-name"
+            >NEXIS <span class="logo-sub">LABS</span></span
+          >
+          <button
+            class="sidebar-close-btn"
+            id="sidebar-close-btn"
+            aria-label="Close sidebar menu"
+          >
+            &times;
+          </button>
+        </div>
+        <nav class="sidebar-nav-body">
+          <ul class="sidebar-nav-list">
+            <li>
+              <a
+                href="#why-us"
+                class="sidebar-nav-link"
+                data-translate="sidebar_why_us"
+                >なぜ必要か</a
+              >
+            </li>
+            <li>
+              <a
+                href="#advantages"
+                class="sidebar-nav-link"
+                data-translate="sidebar_advantages"
+                >メリット</a
+              >
+            </li>
+            <li>
+              <a
+                href="#plans"
+                class="sidebar-nav-link"
+                data-translate="sidebar_plans"
+                >プラン一覧</a
+              >
+            </li>
+            <li>
+              <a
+                href="#specifications"
+                class="sidebar-nav-link"
+                data-translate="sidebar_specs"
+                >基本機能</a
+              >
+            </li>
+            <li>
+              <a
+                href="#process"
+                class="sidebar-nav-link"
+                data-translate="sidebar_process"
+                >制作の流れ</a
+              >
+            </li>
+            <li>
+              <a
+                href="#faq"
+                class="sidebar-nav-link"
+                data-translate="sidebar_faq"
+                >FAQ</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contact"
+                class="sidebar-nav-link sidebar-cta"
+                data-translate="sidebar_contact"
+                >無料相談・お問い合わせ</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-footer">
+          <p class="sidebar-footer-text">
+            © 2026 NEXIS Labs. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- 3. Hero Landing Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-glow-backplate"></div>
+        <div class="section-container hero-container">
+          <div class="hero-grid">
+            <div class="hero-content reveal reveal-left">
+              <div class="hero-tag-badge">
+                <span class="badge-dot"></span>
+                <span data-translate="hero_badge">ESPORTS WEB SERVICE</span>
+              </div>
+              <h1 class="hero-main-title">
+                <span class="title-sub" data-translate="hero_title_sub"
+                  >ゲームチーム専門 ホームページ制作</span
+                >
+                <span
+                  class="title-main text-gradient"
+                  data-translate="hero_title_main"
+                  >「強い」だけじゃない、<br />「魅せる」チームへ。</span
+                >
+              </h1>
+              <p class="hero-description" data-translate="hero_desc">
+                VALORANTやAPEXなどの近未来・ネオン・ダークトーンの世界観を取り入れ、スポンサー交渉やメンバー募集に直結する、圧巻のゲーミングサイトを制作します。
+              </p>
+
+              <div class="hero-cta-group">
+                <a
+                  href="#plans"
+                  class="btn btn-primary btn-lg"
+                  data-translate="hero_cta_plans"
+                  >制作プランを見る</a
+                >
+                <a
+                  href="#contact"
+                  class="btn btn-outline btn-lg"
+                  data-translate="hero_cta_contact"
+                  >無料相談する</a
+                >
+              </div>
+
+              <!-- Target Audience Tags -->
+              <div class="hero-target-audience">
+                <span class="target-title" data-translate="hero_target_title"
+                  >Target Audience</span
+                >
+                <div class="target-badges-container">
+                  <span class="target-badge" data-translate="target_badge_1"
+                    >eスポーツチーム</span
+                  >
+                  <span class="target-badge" data-translate="target_badge_2"
+                    >ゲームコミュニティ</span
+                  >
+                  <span class="target-badge" data-translate="target_badge_3"
+                    >学生・アマチュアチーム</span
+                  >
+                  <span class="target-badge" data-translate="target_badge_4"
+                    >個人勢</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Immersive UI Mockup Graphic -->
+            <div class="hero-visual reveal reveal-right">
+              <div class="cyber-device-frame">
+                <div class="device-header">
+                  <span class="device-dot"></span>
+                  <span class="device-dot"></span>
+                  <span class="device-dot"></span>
+                  <span class="device-url">astranova.official.gg</span>
+                </div>
+                <div class="device-content-mockup">
+                  <div class="mockup-hero">
+                    <div class="mockup-logo">ASTRANOVA</div>
+                    <div class="mockup-tagline">REACH FOR THE STARS</div>
+                    <div class="mockup-stats">
+                      <div class="m-stat">
+                        <span>02</span><small>DIVISIONS</small>
+                      </div>
+                      <div class="m-stat">
+                        <span>15+</span><small>TROPHIES</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mockup-members">
+                    <div class="m-card">
+                      <div class="m-avatar"></div>
+                      <span>REON</span>
+                    </div>
+                    <div class="m-card active">
+                      <div class="m-avatar"></div>
+                      <span>NEO</span>
+                    </div>
+                    <div class="m-card">
+                      <div class="m-avatar"></div>
+                      <span>TSUBASA</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="device-glare-effect"></div>
+              </div>
+              <div class="floating-cyber-card top-left card-gradient-glow">
+                <span class="card-title">FPS Division Live</span>
+                <div class="card-status-dot green"></div>
+              </div>
+              <div class="floating-cyber-card bottom-right card-gradient-glow">
+                <span class="card-title">Sponsor Linked</span>
+                <div class="card-status-dot blue"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Analysis Section (Why website is needed) -->
+      <section id="why-us" class="why-us-section">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="why_subtitle"
+              >ANALYSIS</span
+            >
+            <h2 class="section-title" data-translate="why_title">
+              なぜ今、チームに公式サイトが必要なのか？
+            </h2>
+          </div>
+
+          <div class="analysis-grid">
+            <!-- Flow Media Cards -->
+            <div class="analysis-column flow-media reveal reveal-left">
+              <div class="media-header border-red">
+                <span class="media-category" data-translate="flow_label"
+                  >FLOW MEDIA</span
+                >
+                <h3 class="media-title" data-translate="flow_subtitle">
+                  流れて消える情報（SNS・Discord）
+                </h3>
+              </div>
+              <div class="media-body">
+                <div class="analysis-item warn">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-red"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                  </span>
+                  <p data-translate="flow_point_1">
+                    大会実績がタイムラインの奥深くへ埋もれてしまう
+                  </p>
+                </div>
+                <div class="analysis-item warn">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-red"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                  </span>
+                  <p data-translate="flow_point_2">
+                    初めてチームを知った人が、活動概要や基本情報にすぐにたどり着けない
+                  </p>
+                </div>
+                <div class="analysis-item warn">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-red"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                  </span>
+                  <p data-translate="flow_point_3">
+                    チームの魅力や実績を、第三者やスポンサー企業へ分かりやすく伝える手段が限られる
+                  </p>
+                </div>
+              </div>
+              <div class="media-footer-note bg-red-dim">
+                <p data-translate="flow_summary">
+                  SNSは瞬間的な情報発信や拡散に優れています。しかし、投稿は時間の経過とともに流れてしまうため、過去の実績やチームの本当の価値をストックして伝え続けることには不向きです。
+                </p>
+              </div>
+            </div>
+
+            <!-- Stock Media Cards -->
+            <div class="analysis-column stock-media reveal reveal-right">
+              <div class="media-header border-cyan">
+                <span
+                  class="media-category text-cyan"
+                  data-translate="stock_label"
+                  >STOCK MEDIA</span
+                >
+                <h3 class="media-title" data-translate="stock_subtitle">
+                  積み上がる情報・信頼の獲得（公式サイト）
+                </h3>
+              </div>
+              <div class="media-body">
+                <div class="analysis-item success">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-cyan"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p data-translate="stock_point_1">
+                    大会実績やチームの活動履歴を、見返しやすい形で永久的に整理・アーカイブ公開可能
+                  </p>
+                </div>
+                <div class="analysis-item success">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-cyan"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p data-translate="stock_point_2">
+                    スポンサー企業への提案時に、チームの活動やビジョンを分かりやすく伝えるプレゼン拠点になる
+                  </p>
+                </div>
+                <div class="analysis-item success">
+                  <span class="item-icon-wrapper">
+                    <svg
+                      class="indicator-svg svg-cyan"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                    >
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <p data-translate="stock_point_3">
+                    入隊希望の選手・対戦相手・メディアが必要な情報へスムーズにアクセスできる導線設計
+                  </p>
+                </div>
+              </div>
+              <div class="media-footer-note bg-cyan-dim">
+                <p data-translate="stock_summary">
+                  情報を一か所の「公式サイト」に集約・蓄積することで、チームの持つ本来の活動実績やブランド価値を、持続的に発信できる揺るぎない土台を構築します。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Advantages Section (3 Big Merits) -->
+      <section id="advantages" class="advantages-section">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="adv_subtitle"
+              >ADVANTAGE</span
+            >
+            <h2 class="section-title" data-translate="adv_title">
+              ホームページがもたらす3大メリット
+            </h2>
+          </div>
+
+          <div class="advantages-grid">
+            <!-- Merit 1 -->
+            <div class="advantage-card reveal reveal-up">
+              <div class="adv-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="adv-icon"
+                >
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <div class="adv-num">01</div>
+              </div>
+              <h3 class="adv-card-title" data-translate="adv_merit_1_title">
+                ① スポンサー訴求力向上
+              </h3>
+              <p class="adv-card-text" data-translate="adv_merit_1_desc">
+                企業やスポンサーへチームの活動内容や理念を分かりやすく伝えられます。大会実績やスポンサー掲載枠、お問い合わせ窓口を整理して掲載でき、商談時の情報共有にも役ざちます。
+              </p>
+            </div>
+
+            <!-- Merit 2 -->
+            <div
+              class="advantage-card reveal reveal-up"
+              style="transition-delay: 0.1s"
+            >
+              <div class="adv-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="adv-icon"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <div class="adv-num">02</div>
+              </div>
+              <h3 class="adv-card-title" data-translate="adv_merit_2_title">
+                ② メンバー募集・チーム紹介
+              </h3>
+              <p class="adv-card-text" data-translate="adv_merit_2_desc">
+                「どんな人がいるか」「どのような活動をしているか」が事前にわかり、応募ハードルが下がります。チームの雰囲気や活動内容が伝わりやすくなります。
+              </p>
+            </div>
+
+            <!-- Merit 3 -->
+            <div
+              class="advantage-card reveal reveal-up"
+              style="transition-delay: 0.2s"
+            >
+              <div class="adv-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="adv-icon"
+                >
+                  <rect
+                    x="2"
+                    y="2"
+                    width="20"
+                    height="20"
+                    rx="2.18"
+                    ry="2.18"
+                  ></rect>
+                  <line x1="7" y1="2" x2="7" y2="22"></line>
+                  <line x1="17" y1="2" x2="17" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                </svg>
+                <div class="adv-num">03</div>
+              </div>
+              <h3 class="adv-card-title" data-translate="adv_merit_3_title">
+                ③ ファンへの情報発信を充実
+              </h3>
+              <p class="adv-card-text" data-translate="adv_merit_3_desc">
+                SNSで興味を持ったファンに、詳細なプレイヤープロフィールやアーカイブ動画などのストックコンテンツを提供。SNSでは伝えきれない情報を掲載し、チームをより深く知ってもらうきっかけになります。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Web Design Showcase -->
+      <section id="design" class="design-section">
+        <div class="section-container">
+          <div class="design-grid">
+            <div class="design-content reveal reveal-left">
+              <span class="section-subtitle" data-translate="design_subtitle"
+                >DESIGN FRAMEWORK</span
+              >
+              <h2
+                class="section-title text-gradient"
+                data-translate="design_title"
+              >
+                世界観を支配する、<br />圧巻のWEBデザイン
+              </h2>
+              <p class="design-description" data-translate="design_desc_1">
+                VALORANT、APEX、League of
+                Legendsなどの人気タイトルに見られる「近未来」「ダークモード」「ネオン」の世界観を取り入れ、チームの魅力を最大限に引き立てるゲーミングデザインを制作します。
+              </p>
+              <p class="design-description" data-translate="design_desc_2">
+                eスポーツ業界で親しまれている近未来・ダークトーンをベースに、チームカラーやコンセプトに合わせた完全オリジナルデザインをご提案。
+              </p>
+            </div>
+            <div class="design-visual reveal reveal-right">
+              <div class="cyber-isometric-graphic">
+                <!-- Visual elements showing glowing floating blocks -->
+                <div class="cube cube-purple animate-float"></div>
+                <div class="cube cube-cyan animate-float-delayed"></div>
+                <div class="cube cube-neon-green animate-float-slow"></div>
+                <div class="wireframe-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Pricing Section (AstraNova Rework Team Member style) -->
+      <section id="plans" class="plans-section">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="plans_subtitle"
+              >PRICING PLANS</span
+            >
+            <h2 class="section-title" data-translate="plans_title">
+              目的・ステージに合わせて選べる3つの制作プラン
+            </h2>
+          </div>
+
+          <!-- 3-Column Plan Grid (AstraNova Team Members Style Layout) -->
+          <div class="plans-grid">
+            <!-- Light Plan Card -->
+            <div class="plan-card reveal reveal-up">
+              <div class="plan-image-wrapper">
+                <!-- Gradient Glowing Surface -->
+                <div class="plan-gradient-surface light-gradient-bg">
+                  <svg viewBox="0 0 200 180" class="plan-svg-graphic">
+                    <text
+                      x="100"
+                      y="100"
+                      font-family="'Space Grotesk'"
+                      font-size="28"
+                      fill="#00f3ff"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      letter-spacing="2"
+                    >
+                      LIGHT
+                    </text>
+                    <text
+                      x="100"
+                      y="130"
+                      font-family="'Plus Jakarta Sans'"
+                      font-size="12"
+                      fill="#a0a2b0"
+                      text-anchor="middle"
+                      letter-spacing="1"
+                    >
+                      名刺代わりに
+                    </text>
+                  </svg>
+                </div>
+                <div class="plan-badge">LIGHT</div>
+              </div>
+              <div class="plan-info">
+                <span class="plan-target" data-translate="plan_light_target"
+                  >まずは形にしたい、出来たてのチーム</span
+                >
+                <h3 class="plan-name" data-translate="plan_light_name">
+                  ライトプラン
+                </h3>
+                <div class="plan-cost text-gradient">
+                  ¥19,800 <small>(税込)</small>
+                </div>
+                <ul class="plan-features">
+                  <li>
+                    <strong data-translate="feature_pages">ページ構成:</strong>
+                    <span data-translate="plan_light_pages"
+                      >LP形式の1ページ構成</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_content">掲載内容:</strong>
+                    <span data-translate="plan_light_content"
+                      >基本情報・SNS・メンバー紹介</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_integration"
+                      >外部連携:</strong
+                    >
+                    <span data-translate="plan_light_integration"
+                      >SNSリンク配置</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_form">お問い合わせ:</strong>
+                    <span class="badge badge-dim" data-translate="feature_none"
+                      >なし</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_period">制作期間:</strong>
+                    <span data-translate="plan_light_period">約1〜2週間</span>
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="btn btn-outline btn-full plan-cta-btn"
+                  data-select-plan="light"
+                  data-translate="plan_cta_select"
+                  >このプランで相談する</a
+                >
+              </div>
+            </div>
+
+            <!-- Standard Plan Card (Recommended) -->
+            <div
+              class="plan-card featured reveal reveal-up"
+              style="transition-delay: 0.1s"
+            >
+              <div class="plan-image-wrapper">
+                <div class="plan-gradient-surface standard-gradient-bg">
+                  <svg viewBox="0 0 200 180" class="plan-svg-graphic">
+                    <text
+                      x="100"
+                      y="100"
+                      font-family="'Space Grotesk'"
+                      font-size="28"
+                      fill="#39ff14"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      letter-spacing="2"
+                    >
+                      STANDARD
+                    </text>
+                    <text
+                      x="100"
+                      y="130"
+                      font-family="'Plus Jakarta Sans'"
+                      font-size="12"
+                      fill="#a0a2b0"
+                      text-anchor="middle"
+                      letter-spacing="1"
+                    >
+                      実績発信・メンバー勧誘
+                    </text>
+                  </svg>
+                </div>
+                <div class="plan-badge" data-translate="badge_recommended">
+                  RECOMMENDED
+                </div>
+              </div>
+              <div class="plan-info">
+                <span class="plan-target" data-translate="plan_standard_target"
+                  >実績や求人を本格発信したいチーム</span
+                >
+                <h3 class="plan-name" data-translate="plan_standard_name">
+                  スタンダードプラン
+                </h3>
+                <div class="plan-cost text-gradient">
+                  ¥39,800 <small>(税込)</small>
+                </div>
+                <ul class="plan-features">
+                  <li>
+                    <strong data-translate="feature_pages">ページ構成:</strong>
+                    <span data-translate="plan_standard_pages"
+                      >3〜5ページ (下層ページあり)</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_content">掲載内容:</strong>
+                    <span data-translate="plan_standard_content"
+                      >実績・募集・ニュース</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_integration"
+                      >外部連携:</strong
+                    >
+                    <span data-translate="plan_standard_integration"
+                      >SNS埋め込み対応</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_form">お問い合わせ:</strong>
+                    <span
+                      class="badge badge-neon"
+                      data-translate="feature_form_included"
+                      >フォーム設置</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_period">制作期間:</strong>
+                    <span data-translate="plan_standard_period"
+                      >約2〜3週間</span
+                    >
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="btn btn-primary btn-full plan-cta-btn"
+                  data-select-plan="standard"
+                  data-translate="plan_cta_select"
+                  >このプランで相談する</a
+                >
+              </div>
+            </div>
+
+            <!-- Premium Plan Card -->
+            <div
+              class="plan-card reveal reveal-up"
+              style="transition-delay: 0.2s"
+            >
+              <div class="plan-image-wrapper">
+                <div class="plan-gradient-surface premium-gradient-bg">
+                  <svg viewBox="0 0 200 180" class="plan-svg-graphic">
+                    <text
+                      x="100"
+                      y="100"
+                      font-family="'Space Grotesk'"
+                      font-size="28"
+                      fill="#8f00ff"
+                      font-weight="bold"
+                      text-anchor="middle"
+                      letter-spacing="2"
+                    >
+                      PREMIUM
+                    </text>
+                    <text
+                      x="100"
+                      y="130"
+                      font-family="'Plus Jakarta Sans'"
+                      font-size="12"
+                      fill="#a0a2b0"
+                      text-anchor="middle"
+                      letter-spacing="1"
+                    >
+                      本格ブランディング
+                    </text>
+                  </svg>
+                </div>
+                <div class="plan-badge">PREMIUM</div>
+              </div>
+              <div class="plan-info">
+                <span class="plan-target" data-translate="plan_premium_target"
+                  >スポンサー交渉・大会運営を目指す強豪</span
+                >
+                <h3 class="plan-name" data-translate="plan_premium_name">
+                  プレミアムプラン
+                </h3>
+                <div class="plan-cost text-gradient">
+                  ¥69,800 <small>(税込)</small>
+                </div>
+                <ul class="plan-features">
+                  <li>
+                    <strong data-translate="feature_pages">ページ構成:</strong>
+                    <span data-translate="plan_premium_pages"
+                      >5ページ以上 (ご要望に応じ拡張)</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_content">掲載内容:</strong>
+                    <span data-translate="plan_premium_content"
+                      >ご要望に応じて構成可能</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_integration"
+                      >外部連携:</strong
+                    >
+                    <span data-translate="plan_premium_integration"
+                      >ご要望に応じた連携対応</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_form">お問い合わせ:</strong>
+                    <span
+                      class="badge badge-neon"
+                      data-translate="feature_form_custom"
+                      >フォーム+項目カスタマイズ</span
+                    >
+                  </li>
+                  <li>
+                    <strong data-translate="feature_period">制作期間:</strong>
+                    <span data-translate="plan_premium_period">約3〜4週間</span>
+                  </li>
+                </ul>
+                <a
+                  href="#contact"
+                  class="btn btn-outline btn-full plan-cta-btn"
+                  data-select-plan="premium"
+                  data-translate="plan_cta_select"
+                  >このプランで相談する</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <p
+            class="plan-disclaimer text-center"
+            data-translate="plan_disclaimer"
+          >
+            ※どのプランも、後からページ追加や機能拡張（オプション対応）が可能です。
+            ※制作期間は状況により変動する可能性があります。
+          </p>
+
+          <!-- Dynamic Cost Calculator / Estimator widget (Premium UX Feature) -->
+          <div class="estimator-container reveal reveal-up">
+            <div class="estimator-header">
+              <h3 data-translate="calc_title">簡易お見積りシミュレーター</h3>
+              <p data-translate="calc_subtitle">
+                プランとオプションを選択して、概算費用を今すぐ算出できます。
+              </p>
+            </div>
+            <div class="estimator-body">
+              <div class="estimator-grid">
+                <!-- Left settings -->
+                <div class="est-controls">
+                  <div class="est-group">
+                    <label class="est-label" data-translate="calc_label_plan"
+                      >1. 制作プランを選択</label
+                    >
+                    <div class="est-radio-group">
+                      <label class="est-radio-card">
+                        <input
+                          type="radio"
+                          name="calc-plan"
+                          value="19800"
+                          checked
+                        />
+                        <div class="radio-card-content">
+                          <span
+                            class="plan-title"
+                            data-translate="plan_light_name"
+                            >ライトプラン</span
+                          >
+                          <span class="plan-price">¥19,800</span>
+                        </div>
+                      </label>
+                      <label class="est-radio-card">
+                        <input type="radio" name="calc-plan" value="39800" />
+                        <div class="radio-card-content">
+                          <span
+                            class="plan-title"
+                            data-translate="plan_standard_name"
+                            >スタンダードプラン</span
+                          >
+                          <span class="plan-price">¥39,800</span>
+                        </div>
+                      </label>
+                      <label class="est-radio-card">
+                        <input type="radio" name="calc-plan" value="69800" />
+                        <div class="radio-card-content">
+                          <span
+                            class="plan-title"
+                            data-translate="plan_premium_name"
+                            >プレミアムプラン</span
+                          >
+                          <span class="plan-price">¥69,800</span>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="est-group">
+                    <label class="est-label" data-translate="calc_label_maint"
+                      >2. 月額保守プランを選択</label
+                    >
+                    <select id="calc-maint" class="form-select">
+                      <option value="0" data-translate="calc_maint_none">
+                        保守契約なし (単発更新対応)
+                      </option>
+                      <option value="2000" data-translate="calc_maint_min">
+                        まずは維持だけプラン (+¥2,000/月)
+                      </option>
+                      <option value="4000" data-translate="calc_maint_std">
+                        おすすめ・おまかせプラン (+¥4,000/月)
+                      </option>
+                      <option value="6000" data-translate="calc_maint_prem">
+                        継続的な運用をしっかりサポート (+¥6,000/月)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="est-group">
+                    <label class="est-label" data-translate="calc_label_opts"
+                      >3. 追加オプションを選択</label
+                    >
+                    <div class="est-checkbox-list">
+                      <label class="est-checkbox-item">
+                        <input
+                          type="checkbox"
+                          id="calc-opt-pages"
+                          data-price="8000"
+                        />
+                        <span class="checkbox-custom"></span>
+                        <span data-translate="calc_opt_page"
+                          >新規ページ追加 (+¥8,000/ページ)</span
+                        >
+                      </label>
+                      <label class="est-checkbox-item">
+                        <input
+                          type="checkbox"
+                          id="calc-opt-design"
+                          data-price="5000"
+                        />
+                        <span class="checkbox-custom"></span>
+                        <span data-translate="calc_opt_custom"
+                          >デザインカスタマイズ (+¥5,000〜)</span
+                        >
+                      </label>
+                      <label class="est-checkbox-item">
+                        <input
+                          type="checkbox"
+                          id="calc-opt-discord"
+                          data-price="10000"
+                        />
+                        <span class="checkbox-custom"></span>
+                        <span data-translate="calc_opt_integration"
+                          >機能追加・外部サービス連携 (+¥10,000〜)</span
+                        >
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right total screen -->
+                <div class="est-screen">
+                  <div class="screen-box card-gradient-glow">
+                    <span class="screen-label" data-translate="calc_est_total"
+                      >ESTIMATED TOTAL</span
+                    >
+                    <div class="screen-total-price">
+                      <span class="currency">¥</span>
+                      <span id="calc-total-val">19,800</span>
+                      <span class="tax-info" data-translate="calc_tax_incl"
+                        >(税込)</span
+                      >
+                    </div>
+
+                    <div class="screen-breakdown">
+                      <div class="breakdown-item">
+                        <span data-translate="calc_break_init"
+                          >制作費初期費用:</span
+                        >
+                        <span id="break-init">¥19,800</span>
+                      </div>
+                      <div class="breakdown-item">
+                        <span data-translate="calc_break_maint"
+                          >保守費用 (月額):</span
+                        >
+                        <span id="break-maint">¥0 /月</span>
+                      </div>
+                    </div>
+
+                    <a
+                      href="#contact"
+                      class="btn btn-primary btn-full calc-inquiry-btn"
+                      id="calc-inquiry-btn"
+                      data-translate="calc_apply_btn"
+                      >この構成で問い合わせる</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Maintenance Plans -->
+      <section id="maintenance" class="maintenance-section bg-secondary-dim">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="maint_subtitle"
+              >MAINTENANCE</span
+            >
+            <h2 class="section-title" data-translate="maint_title">
+              安心の月額保守プラン
+            </h2>
+            <p class="section-desc-center" data-translate="maint_desc">
+              サイト公開後、ドメインの維持、内容の更新、トラブル対応をプロに丸投げできるサービスです。年間契約の場合は月額割引あり。
+            </p>
+          </div>
+
+          <div class="maintenance-grid">
+            <!-- Min -->
+            <div class="maint-card reveal reveal-up">
+              <div class="maint-card-header">
+                <span class="maint-plan-type">MINIMUM</span>
+                <div class="maint-price">¥2,000<small>/月 (税込)</small></div>
+                <h3 class="maint-plan-name" data-translate="maint_min_name">
+                  まずは維持だけプラン
+                </h3>
+              </div>
+              <div class="maint-card-body">
+                <ul class="maint-features-list">
+                  <li class="checked" data-translate="maint_f_domain">
+                    ドメイン更新サポート
+                  </li>
+                  <li class="checked" data-translate="maint_f_edit_1">
+                    更新依頼対応 (月1回)
+                  </li>
+                  <li class="checked" data-translate="maint_f_consult">
+                    サイト公開後の運用相談
+                  </li>
+                  <li class="disabled" data-translate="maint_f_priority">
+                    更新依頼優先対応
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Std -->
+            <div
+              class="maint-card featured reveal reveal-up"
+              style="transition-delay: 0.1s"
+            >
+              <div class="maint-card-header">
+                <span class="maint-plan-type text-cyan">STANDARD</span>
+                <div class="maint-price text-cyan">
+                  ¥4,000<small>/月 (税込)</small>
+                </div>
+                <h3 class="maint-plan-name" data-translate="maint_std_name">
+                  おすすめ・おまかせプラン
+                </h3>
+              </div>
+              <div class="maint-card-body">
+                <ul class="maint-features-list">
+                  <li class="checked" data-translate="maint_f_domain">
+                    ドメイン更新サポート
+                  </li>
+                  <li class="checked" data-translate="maint_f_edit_3">
+                    更新依頼対応 (月3回)
+                  </li>
+                  <li class="checked" data-translate="maint_f_priority">
+                    更新依頼優先対応
+                  </li>
+                  <li class="checked" data-translate="maint_f_consult">
+                    サイト公開後の運用相談
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Prem -->
+            <div
+              class="maint-card reveal reveal-up"
+              style="transition-delay: 0.2s"
+            >
+              <div class="maint-card-header">
+                <span class="maint-plan-type">PREMIUM</span>
+                <div class="maint-price">¥6,000<small>/月 (税込)</small></div>
+                <h3 class="maint-plan-name" data-translate="maint_prem_name">
+                  継続的な運用をしっかりサポート
+                </h3>
+              </div>
+              <div class="maint-card-body">
+                <ul class="maint-features-list">
+                  <li class="checked" data-translate="maint_f_domain">
+                    ドメイン更新サポート
+                  </li>
+                  <li class="checked" data-translate="maint_f_edit_5">
+                    更新依頼対応 (月5回)
+                  </li>
+                  <li class="checked" data-translate="maint_f_priority_highest">
+                    更新依頼最優先対応
+                  </li>
+                  <li class="checked" data-translate="maint_f_layout">
+                    軽微なレイアウト調整 (月1回)
+                  </li>
+                  <li class="checked" data-translate="maint_f_consult">
+                    サイト公開後の運用相談
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="maintenance-note text-center" data-translate="maint_note">
+            ※更新依頼には、既存ページ内のテキスト・画像・メンバー情報・スポンサー情報・大会実績・ニュース・SNSリンク等の追加・修正・削除が含まれます。新規ページ作成・新機能追加・アニメーション追加・変更・大幅なデザイン変更・仕様変更は対象外です。
+          </p>
+
+          <!-- Single Update Options (Table structure for desktop, card structure for mobile) -->
+          <div class="updates-options-container reveal reveal-up">
+            <h3 class="options-title text-center" data-translate="opt_title">
+              保守契約なしでも安心！単発更新オプション
+            </h3>
+            <div class="responsive-table-wrapper">
+              <table class="options-table">
+                <thead>
+                  <tr>
+                    <th data-translate="th_content">更新内容</th>
+                    <th data-translate="th_example">内容例</th>
+                    <th data-translate="th_price">料金(税込)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-translate="opt_1_name">軽微な更新</td>
+                    <td data-translate="opt_1_desc">
+                      テキスト修正・リンク変更・SNS変更
+                    </td>
+                    <td class="text-cyan">¥1,000〜</td>
+                  </tr>
+                  <tr>
+                    <td data-translate="opt_2_name">通常更新</td>
+                    <td data-translate="opt_2_desc">
+                      画像差し替え・メンバー追加・スポンサー追加・大会実績更新
+                    </td>
+                    <td class="text-cyan">¥2,500〜</td>
+                  </tr>
+                  <tr>
+                    <td data-translate="opt_3_name">
+                      デザイン・レイアウト調整
+                    </td>
+                    <td data-translate="opt_3_desc">
+                      余白・ボタン位置・色変更など
+                    </td>
+                    <td class="text-cyan">¥5,000〜</td>
+                  </tr>
+                  <tr>
+                    <td data-translate="opt_4_name">新規ページ制作</td>
+                    <td data-translate="opt_4_desc">
+                      メンバー一覧ページ追加等
+                    </td>
+                    <td data-translate="opt_estimate_ind">
+                      個別見積 (¥8,000〜 / ページ)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td data-translate="opt_5_name">
+                      機能追加・アニメーション
+                    </td>
+                    <td data-translate="opt_5_desc">
+                      フォーム追加・アニメーション追加・JavaScript開発
+                    </td>
+                    <td data-translate="opt_estimate">個別見積</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Core Specifications -->
+      <section id="specifications" class="specs-section">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="specs_subtitle"
+              >SPECIFICATIONS</span
+            >
+            <h2 class="section-title" data-translate="specs_title">
+              全プラン標準搭載の基本機能
+            </h2>
+          </div>
+
+          <div class="specs-grid">
+            <!-- Spec 1 -->
+            <div class="spec-card reveal reveal-up">
+              <div class="spec-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="spec-svg"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <h3 data-translate="spec_1_title">
+                1. スマホ特化（レスポンシブ対応）
+              </h3>
+              <p data-translate="spec_1_desc">
+                多くのユーザーがスマートフォンで閲覧することを想定し、画面サイズに合わせたレスポンシブデザインを全プラン標準で対応します。
+              </p>
+            </div>
+            <!-- Spec 2 -->
+            <div
+              class="spec-card reveal reveal-up"
+              style="transition-delay: 0.1s"
+            >
+              <div class="spec-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="spec-svg"
+                >
+                  <polygon
+                    points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                  ></polygon>
+                </svg>
+              </div>
+              <h3 data-translate="spec_2_title">
+                2. 高速・低コストなサイト運用
+              </h3>
+              <p data-translate="spec_2_desc">
+                Vercelの無料プランを活用し、ホスティング費用を抑えながら高速かつ快適にサイトを運用できます。
+              </p>
+            </div>
+            <!-- Spec 3 -->
+            <div
+              class="spec-card reveal reveal-up"
+              style="transition-delay: 0.2s"
+            >
+              <div class="spec-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="spec-svg"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  ></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <h3 data-translate="spec_3_title">3. お問い合わせ窓口 of 構築</h3>
+              <p data-translate="spec_3_desc">
+                お仕事、取材、コラボ等に直結するフォーム（Formspree）を設置。必要な情報を整理して受け取れるため、スムーズなやり取りにつながります。
+              </p>
+            </div>
+            <!-- Spec 4 -->
+            <div
+              class="spec-card reveal reveal-up"
+              style="transition-delay: 0.3s"
+            >
+              <div class="spec-icon-wrapper">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="spec-svg"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                  ></path>
+                </svg>
+              </div>
+              <h3 data-translate="spec_4_title">4. 独自ドメイン取得サポート</h3>
+              <p data-translate="spec_4_desc">
+                チーム専用の独自ドメイン取得・設定をサポートします。設定作業は制作費に含まれており、スムーズな公開をお手伝いします。（ドメイン取得費は実費）
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Timeline / Process -->
+      <section id="process" class="process-section">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="proc_subtitle"
+              >TIMELINE</span
+            >
+            <h2 class="section-title" data-translate="proc_title">
+              ご依頼からホームページ公開までのプロセス
+            </h2>
+          </div>
+
+          <div class="timeline">
+            <!-- Step 1 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">01</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_1_title">ヒアリング</h3>
+                <p data-translate="step_1_desc">
+                  チームの理念や目的、ご要望をお伺いします。
+                </p>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">02</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_2_title">見積り・プラン確定</h3>
+                <p data-translate="step_2_desc">
+                  ご要望に合わせた制作内容・お見積りをご提案します。
+                </p>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">03</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_3_title">ご契約</h3>
+                <p data-translate="step_3_desc">
+                  制作内容をご確認いただき、正式にご契約後、制作を開始いたします。
+                </p>
+              </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">04</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_4_title">デザインご提案</h3>
+                <p data-translate="step_4_desc">
+                  サイトデザインや構成をご確認いただきます。
+                </p>
+              </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">05</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_5_title">制作開始</h3>
+                <p data-translate="step_5_desc">
+                  ホームページの制作・実装を進めます。
+                </p>
+              </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">06</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_6_title">確認・修正</h3>
+                <p data-translate="step_6_desc">
+                  完成内容をご確認いただき、必要に応じて修正いたします。
+                </p>
+              </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">07</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_7_title">リリース！</h3>
+                <p data-translate="step_7_desc">
+                  ホームページを公開し、ご希望に応じて独自ドメインの設定を行います。
+                </p>
+              </div>
+            </div>
+            <!-- Step 8 -->
+            <div class="timeline-item reveal reveal-up">
+              <div class="timeline-badge">08</div>
+              <div class="timeline-panel card-gradient-glow">
+                <h3 data-translate="step_8_title">サポート</h3>
+                <p data-translate="step_8_desc">
+                  公開後も保守プランに応じた更新・運用をサポートいたします。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Client Assets (Architecture) -->
+      <section id="architecture" class="architecture-section">
+        <div class="section-container">
+          <div class="architecture-box reveal reveal-up">
+            <div class="arch-content">
+              <span class="section-subtitle" data-translate="arch_subtitle"
+                >ARCHITECTURE</span
+              >
+              <h2 class="section-title" data-translate="arch_title">
+                制作したサイトは「お客様の大切な資産」です
+              </h2>
+              <p class="arch-desc" data-translate="arch_desc">
+                制作会社によっては、制作会社名義のサーバーやアカウントで運用するケースがあり、契約終了時に移行作業が必要になることがあります。NEXIS
+                Labsでは、お客様自身のアカウントで制作・運用するため、管理権限はお客様に安全に残ります。
+              </p>
+
+              <div class="arch-benefits-grid">
+                <div class="arch-benefit-item">
+                  <span class="b-icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      class="arch-svg"
+                    >
+                      <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 data-translate="arch_item_1_title">
+                      1. GitHubアカウント
+                    </h4>
+                    <p data-translate="arch_item_1_desc">
+                      サイトのソースコードを保管・管理するための場所です。万が一の制作会社変更時でも、お客様自身で管理を続けられます。
+                    </p>
+                  </div>
+                </div>
+                <div class="arch-benefit-item">
+                  <span class="b-icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      class="arch-svg"
+                    >
+                      <polygon points="12 2 2 22 22 22"></polygon>
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 data-translate="arch_item_2_title">
+                      2. Vercelプラットフォーム
+                    </h4>
+                    <p data-translate="arch_item_2_desc">
+                      高速かつ安全性に配慮された最新のクラウドホスティング。無料プランでも十分快適にサイト運用が可能です。
+                    </p>
+                  </div>
+                </div>
+                <div class="arch-benefit-item">
+                  <span class="b-icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      class="arch-svg"
+                    >
+                      <path
+                        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h4 data-translate="arch_item_3_title">3. 独自ドメイン</h4>
+                    <p data-translate="arch_item_3_desc">
+                      ドメインはお客様ご自身で契約・管理いただくため、契約終了後も変わらず継続してご利用いただけます。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. FAQ Section -->
+      <section id="faq" class="faq-section bg-secondary-dim">
+        <div class="section-container">
+          <div class="section-heading text-center reveal reveal-up">
+            <span class="section-subtitle" data-translate="faq_subtitle"
+              >FAQ</span
+            >
+            <h2 class="section-title" data-translate="faq_title">
+              よくあるご質問
+            </h2>
+          </div>
+
+          <div class="faq-accordion-container reveal reveal-up">
+            <!-- FAQ 1 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q1"
+                  >Q. 専門知識が全く無いのですが平気ですか？</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a1">
+                  A.
+                  まったく問題ございません！専門用語を噛み砕き、お客様の目線に合わせてヒアリングを行います。GitHubやVercelなどの各種登録・設定作業も、リモートサポートを通じて丁寧にご案内いたします。
+                </p>
+              </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q2"
+                  >Q. スポンサーがまだいない段階でも作る価値はありますか？</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a2">
+                  A.
+                  むしろ「スポンサーがいない今こそ」重要です。公式の受け皿を用意しておくことで、企業と接触する際や実績をSNS以外で伝える際、圧倒的に有利に動くことができます。信頼性を高める第一歩になります。
+                </p>
+              </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q3"
+                  >Q. 写真や素材がまだありません。</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a3">
+                  A.
+                  チームカラーや簡単なテキスト概要が決まっていれば制作可能です。画像素材の選定や全体デザインについてもご相談いただけますので、まずはお気軽にお問い合わせください。
+                </p>
+              </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q4"
+                  >Q. 途中でプランを変更することはできますか？</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a4">
+                  A.
+                  可能です。最初のお打ち合わせ・ヒアリング後、制作開始前であればプラン変更にも柔軟に対応いたします。
+                </p>
+              </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q5"
+                  >Q. 制作後に自分たちで更新することは可能ですか？</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a5">
+                  A.
+                  簡単な更新方法については、ご希望に応じてご案内いたします。コードの編集などが難しい場合は、弊社の保守プランや単発更新サービスもご利用いただけます。
+                </p>
+              </div>
+            </div>
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+              <button class="faq-trigger" aria-expanded="false">
+                <span class="faq-question" data-translate="faq_q6"
+                  >Q. なぜGitHubとVercelのアカウント登録が必要なのですか？</span
+                >
+                <span class="faq-icon-status"></span>
+              </button>
+              <div class="faq-panel">
+                <p class="faq-answer" data-translate="faq_a6">
+                  A.
+                  お客様名義のアカウントにソースコードを紐付け、ホスティングすることで、万が一サポート契約が終了した場合でも、お客様ご自身で独立してホームページを永久に管理・運用できるようにするためです。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. Contact Form Section (Formspree Integrated) -->
+      <section id="contact" class="contact-section">
+        <div class="section-container">
+          <div class="contact-box card-gradient-glow reveal reveal-up">
+            <div class="contact-header text-center">
+              <span class="section-subtitle" data-translate="contact_subtitle"
+                >GET STARTED</span
+              >
+              <h2 class="section-title" data-translate="contact_title">
+                あなたのチームの「価値」を、<br />もっと多くの人へ。
+              </h2>
+              <p class="contact-desc" data-translate="contact_desc">
+                まずは無料相談・ヒアリングからお気軽にご相談ください。<br />チームの魅力を最大限に伝えるホームページを、一緒に作り上げます。
+              </p>
+            </div>
+
+            <!-- Contact Form with Formspree Endpoint placeholder -->
+            <!-- Formspree Endpoint can be modified dynamically via input field below for easy dev setup -->
+            <div class="form-endpoint-setup">
+              <label for="formspree-id" data-translate="formspree_label"
+                >Formspree Form ID (Optional for custom setup):</label
+              >
+              <input
+                type="text"
+                id="https://formspree.io/f/mlgvkqro"
+                class="form-input"
+                placeholder="e.g. xqzgnpyw"
+                value="xqzgnpyw"
+              />
+            </div>
+
+            <!-- Actual Inquiry Form -->
+            <form id="inquiry-form" method="POST" class="inquiry-form-el">
+              <!-- Formspree Honeypot field for bot protection -->
+              <input type="text" name="_gotcha" style="display: none" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label
+                    for="form-name"
+                    class="required-label"
+                    data-translate="form_name_label"
+                    >お名前 / Team代表者名</label
+                  >
+                  <input
+                    type="text"
+                    id="form-name"
+                    name="name"
+                    class="form-input"
+                    required
+                    placeholder="例：山田 太郎"
+                  />
+                  <span id="form-name-error" class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label
+                    for="form-email"
+                    class="required-label"
+                    data-translate="form_email_label"
+                    >メールアドレス</label
+                  >
+                  <input
+                    type="email"
+                    id="form-email"
+                    name="email"
+                    class="form-input"
+                    required
+                    placeholder="例：yamada@example.com"
+                  />
+                  <span id="form-email-error" class="error-msg"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label
+                    for="form-plan"
+                    class="required-label"
+                    data-translate="form_plan_label"
+                    >ご希望の制作プラン</label
+                  >
+                  <select
+                    id="form-plan"
+                    name="plan"
+                    class="form-select form-input"
+                    required
+                  >
+                    <option
+                      value=""
+                      disabled
+                      selected
+                      data-translate="form_plan_placeholder"
+                    >
+                      選択してください
+                    </option>
+                    <option value="light" data-translate="plan_light_name">
+                      ライトプラン (¥19,800)
+                    </option>
+                    <option
+                      value="standard"
+                      data-translate="plan_standard_name"
+                    >
+                      スタンダードプラン (¥39,800)
+                    </option>
+                    <option value="premium" data-translate="plan_premium_name">
+                      プレミアムプラン (¥69,800)
+                    </option>
+                    <option value="custom" data-translate="form_plan_custom">
+                      その他 / 相談して決める
+                    </option>
+                  </select>
+                  <span id="form-plan-error" class="error-msg"></span>
+                </div>
+                <div class="form-group">
+                  <label for="form-discord" data-translate="form_discord_label"
+                    >Discord ID (任意)</label
+                  >
+                  <input
+                    type="text"
+                    id="form-discord"
+                    name="discord"
+                    class="form-input"
+                    placeholder="例：username#0000"
+                  />
+                  <span id="form-discord-error" class="error-msg"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label
+                  for="form-message"
+                  class="required-label"
+                  data-translate="form_msg_label"
+                  >お問い合わせ内容・チーム概要</label
+                >
+                <textarea
+                  id="form-message"
+                  name="message"
+                  class="form-textarea form-input"
+                  required
+                  placeholder="チームの活動内容や、現在の悩みなどをご自由にご記入ください。"
+                ></textarea>
+                <span id="form-message-error" class="error-msg"></span>
+              </div>
+
+              <!-- Cloudflare Turnstile Bot Protection Widget -->
+              <!-- sitekey="1x00000000000000000000AA" is a public test key that always passes -->
+              <div class="captcha-container">
+                <div
+                  class="cf-turnstile"
+                  id="turnstile-widget"
+                  data-sitekey="1x00000000000000000000AA"
+                  data-theme="dark"
+                ></div>
+                <span id="turnstile-error" class="error-msg"></span>
+              </div>
+
+              <div class="form-submit-wrapper">
+                <button
+                  type="submit"
+                  id="form-submit-btn"
+                  class="btn btn-primary btn-lg btn-submit"
+                >
+                  <span class="btn-text" data-translate="form_submit_btn"
+                    >メールでお問い合わせ</span
+                  >
+                  <span class="btn-spinner"></span>
+                </button>
+              </div>
+
+              <div class="discord-direct-contact text-center">
+                <p data-translate="discord_direct_txt">
+                  または Discordで直接ご相談も可能です
+                </p>
+                <a
+                  href="https://discord.gg/nexislabs"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="discord-btn"
+                >
+                  <svg viewBox="0 0 127.14 96.36" class="discord-svg-icon">
+                    <path
+                      fill="currentColor"
+                      d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,52.8,6.83,77.19,77.19,0,0,0,49.5,0,105.15,105.15,0,0,0,19.06,8.07C-3.8,42.49-1,76.13,14.63,95.9a105.81,105.81,0,0,0,32,16.07,76.54,76.54,0,0,0,6.72-10.87A68.7,68.7,0,0,1,43,95.73c.87-.64,1.72-1.31,2.54-2a67.79,67.79,0,0,0,65.66,0c.82.68,1.67,1.35,2.54,2a68.7,68.7,0,0,1-10.37,5.37,76.54,76.54,0,0,0,6.72,10.87,105.81,105.81,0,0,0,32-16.07C129.41,76.13,132.33,42.49,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"
+                    />
+                  </svg>
+                  <span>Discordで直接相談OK</span>
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 14. Site Footer -->
+    <footer class="site-footer">
+      <div class="section-container footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-logo-text"
+              >NEXIS <span class="logo-sub">LABS</span></span
+            >
+            <p class="brand-desc" data-translate="footer_desc">
+              ゲームチームの「価値」を最大化するホームページ制作
+            </p>
+          </div>
+          <div class="footer-meta">
+            <p class="meta-hours" data-translate="footer_hours">
+              受付時間：平日 18:00〜22:00 / 土日 9:00〜18:00
+            </p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="copyright">© 2026 NEXIS Labs. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 15. Custom Cyberpunk Popup Modals -->
+    <!-- Success Modal Overlay -->
+    <div id="modal-success" class="custom-modal-overlay" aria-hidden="true">
+      <div class="modal-window success card-gradient-glow">
+        <div class="modal-icon-header">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            class="modal-header-svg"
+          >
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="modal-body">
+          <h3 class="modal-title" data-translate="modal_success_title">
+            送信完了
+          </h3>
+          <p class="modal-text" data-translate="modal_success_text">
+            お問い合わせの送信が完了しました。担当者より折り返しご連絡いたします。
+          </p>
+        </div>
+        <button
+          class="btn btn-primary modal-close-btn"
+          data-close-modal="modal-success"
+          data-translate="modal_close"
+        >
+          閉じる
+        </button>
+      </div>
+    </div>
+
+    <!-- Error Modal Overlay -->
+    <div id="modal-error" class="custom-modal-overlay" aria-hidden="true">
+      <div class="modal-window error card-gradient-glow">
+        <div class="modal-icon-header">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            class="modal-header-svg"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div class="modal-body">
+          <h3 class="modal-title" data-translate="modal_error_title">
+            400 Error
+          </h3>
+          <p class="modal-text" data-translate="modal_error_text">
+            処理が実行できませんでした。
+          </p>
+          <p class="modal-subtext" id="modal-error-subtext"></p>
+        </div>
+        <button
+          class="btn btn-primary modal-close-btn"
+          data-close-modal="modal-error"
+          data-translate="modal_close"
+        >
+          閉じる
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top-btn" class="back-to-top-btn" aria-label="Scroll back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="arrow-up-icon">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+
+    <!-- Main JavaScript File -->
+    <script src="app.js"></script>
+  </body>
+</html>
